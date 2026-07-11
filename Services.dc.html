@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAF8F4; color: #17212B; font-family: 'Public Sans', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1,h2,h3,h4 { font-family: 'Archivo', Helvetica, sans-serif; margin: 0; letter-spacing: -0.02em; line-height: 1.03; }
+  p { margin: 0; }
+  a { color: #0D3B52; text-decoration: none; }
+  a:hover { color: #C57B3C; }
+  ::selection { background: #C57B3C; color: #fff; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+</style>
+</helmet>
+
+<div style="max-width:100%;overflow-x:hidden;">
+
+  <div style="background:#0D3B52;color:#EAF1F4;font-size:13.5px;">
+    <div style="max-width:1200px;margin:0 auto;padding:9px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:9px;"><span style="width:8px;height:8px;border-radius:50%;background:#33D17A;display:inline-block;animation:pulse 1.6s ease-in-out infinite;"></span><span style="font-weight:600;">{{ t.strip }}</span></div>
+      <div style="display:flex;align-items:center;gap:20px;"><a href="tel:+31200000000" style="color:#EAF1F4;font-weight:700;">☎ +31 20 000 0000</a><button onClick="{{ toggleLang }}" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);color:#EAF1F4;font:inherit;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;">{{ langLabel }}</button></div>
+    </div>
+  </div>
+
+  <header style="position:sticky;top:0;z-index:50;background:rgba(250,248,244,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #E7E2D9;">
+    <div style="max-width:1200px;margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+      <a href="Home.dc.html" style="display:flex;align-items:center;gap:11px;color:#17212B;">
+        <span style="width:38px;height:38px;border-radius:9px;background:#0D3B52;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Archivo';font-weight:900;font-size:19px;">P</span>
+        <span style="display:flex;flex-direction:column;line-height:1;"><span style="font-family:'Archivo';font-weight:800;font-size:17px;">Plumber Amsterdam</span><span style="font-size:11.5px;color:#5C6B78;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;margin-top:3px;">{{ t.tagline }}</span></span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:600;">
+        <a href="Services.dc.html" style="color:#C57B3C;">{{ t.nav_services }}</a>
+        <a href="Home.dc.html#why">{{ t.nav_why }}</a>
+        <a href="Home.dc.html#areas">{{ t.nav_areas }}</a>
+        <a href="Home.dc.html#faq">FAQ</a>
+        <a href="Contact.dc.html" style="background:#D5442F;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;">{{ t.book }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE HEAD -->
+  <section style="max-width:1200px;margin:0 auto;padding:60px 24px 20px;">
+    <div style="font-family:'Archivo';font-weight:700;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#C57B3C;margin-bottom:14px;">{{ t.head_kicker }}</div>
+    <h1 style="font-size:48px;font-weight:900;max-width:720px;line-height:1;">{{ t.head_title }}</h1>
+    <p style="font-size:18px;line-height:1.55;color:#41505C;max-width:600px;margin-top:20px;">{{ t.head_sub }}</p>
+  </section>
+
+  <!-- SERVICE DETAIL LIST -->
+  <section style="max-width:1200px;margin:0 auto;padding:34px 24px 20px;display:flex;flex-direction:column;gap:16px;">
+    <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
+      <div style="background:#fff;border:1px solid #E7E2D9;border-radius:16px;padding:32px;display:grid;grid-template-columns:64px 1fr 220px;gap:28px;align-items:start;">
+        <span style="width:64px;height:64px;border-radius:13px;background:#EDF2F4;display:flex;align-items:center;justify-content:center;font-size:30px;">{{ s.icon }}</span>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+            <h2 style="font-size:24px;font-weight:800;">{{ s.name }}</h2>
+            <span style="background:#FBEDE9;color:#D5442F;font-size:12px;font-weight:700;padding:4px 11px;border-radius:100px;">{{ s.tag }}</span>
+          </div>
+          <p style="font-size:15.5px;line-height:1.6;color:#41505C;max-width:560px;">{{ s.desc }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+            <sc-for list="{{ s.points }}" as="p" hint-placeholder-count="3">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:#41505C;background:#F4F1EB;border:1px solid #E7E2D9;padding:6px 12px;border-radius:8px;"><span style="color:#0D3B52;">✓</span>{{ p }}</span>
+            </sc-for>
+          </div>
+        </div>
+        <div style="border-left:1px solid #EDE7DC;padding-left:24px;">
+          <div style="font-size:12.5px;color:#5C6B78;font-weight:600;margin-bottom:4px;">{{ t.price_from }}</div>
+          <div style="font-family:'Archivo';font-weight:900;font-size:26px;color:#0D3B52;margin-bottom:14px;">{{ s.price }}</div>
+          <a href="Contact.dc.html" style="display:block;text-align:center;background:#0D3B52;color:#fff;font-weight:700;font-size:14.5px;padding:12px;border-radius:9px;">{{ t.book }}</a>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <!-- PRICING NOTE -->
+  <section style="max-width:1200px;margin:0 auto;padding:40px 24px;">
+    <div style="background:#EDF2F4;border:1px solid #D9E4E9;border-radius:16px;padding:34px 36px;display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;">
+      <span style="font-size:30px;">🧾</span>
+      <div style="flex:1;min-width:280px;"><h3 style="font-size:20px;font-weight:800;margin-bottom:8px;">{{ t.price_note_t }}</h3><p style="font-size:15px;line-height:1.6;color:#41505C;max-width:720px;">{{ t.price_note_s }}</p></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="max-width:1200px;margin:0 auto;padding:20px 24px 74px;">
+    <div style="background:#0D3B52;border-radius:20px;padding:52px 44px;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;">
+      <div><h2 style="font-size:32px;font-weight:800;color:#fff;max-width:500px;line-height:1.05;">{{ t.cta_title }}</h2><p style="font-size:16px;color:#B9CDD7;margin-top:12px;max-width:460px;">{{ t.cta_sub }}</p></div>
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:220px;">
+        <a href="Contact.dc.html" style="background:#D5442F;color:#fff;font-weight:700;font-size:16px;padding:16px 26px;border-radius:10px;text-align:center;">{{ t.cta_book }} →</a>
+        <a href="tel:+31200000000" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);color:#fff;font-weight:700;font-size:16px;padding:16px 26px;border-radius:10px;text-align:center;">☎ +31 20 000 0000</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#0A2E3F;color:#B9CDD7;">
+    <div style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;"><span style="width:34px;height:34px;border-radius:8px;background:#fff;color:#0D3B52;display:flex;align-items:center;justify-content:center;font-family:'Archivo';font-weight:900;">P</span><span style="font-family:'Archivo';font-weight:800;font-size:16px;color:#fff;">Plumber Amsterdam</span></div>
+      <div style="display:flex;gap:24px;font-size:14px;flex-wrap:wrap;"><a href="Home.dc.html" style="color:#B9CDD7;">Home</a><a href="Services.dc.html" style="color:#B9CDD7;">{{ t.nav_services }}</a><a href="Contact.dc.html" style="color:#B9CDD7;">{{ t.nav_contact }}</a><a href="tel:+31200000000" style="color:#fff;font-weight:700;">☎ +31 20 000 0000</a></div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);"><div style="max-width:1200px;margin:0 auto;padding:18px 24px;font-size:13px;">© {{ year }} Plumber Amsterdam · KvK 00000000 · BTW NL0000.00.000.B00</div></div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: (typeof localStorage!=='undefined' && localStorage.getItem('pa_lang')) || 'en' };
+  toggleLang = () => { const lang = this.state.lang==='en'?'nl':'en'; try{localStorage.setItem('pa_lang',lang);}catch(e){} this.setState({lang}); };
+  get L(){ return this.state.lang; }
+
+  copy = {
+    en: {
+      strip:"24/7 emergency service — a plumber on the way in ~30 minutes across Amsterdam",
+      tagline:"Loodgieter · 24/7", nav_services:"Services", nav_why:"Why us", nav_areas:"Areas", nav_contact:"Contact", book:"Book online",
+      head_kicker:"Services", head_title:"Plumbing done right, from a 3am emergency to a planned bathroom.",
+      head_sub:"Whatever's gone wrong — or whatever you're planning — one licensed Amsterdam team handles it. Fixed prices, guaranteed work.",
+      price_from:"From", price_note_t:"Simple, honest pricing",
+      price_note_s:"Prices shown are indicative starting points. For every job you receive a clear, fixed quote before any work begins — a set call-out rate plus an hourly rate, agreed upfront. Out-of-hours rates are always shown before you confirm, so the price you approve is the price you pay.",
+      cta_title:"Not sure which service you need?", cta_sub:"Book online and describe the problem — we'll work out the rest when we arrive.", cta_book:"Book a plumber online",
+    },
+    nl: {
+      strip:"24/7 spoedservice — een loodgieter binnen ~30 minuten in heel Amsterdam",
+      tagline:"Loodgieter · 24/7", nav_services:"Diensten", nav_why:"Waarom wij", nav_areas:"Gebieden", nav_contact:"Contact", book:"Online boeken",
+      head_kicker:"Diensten", head_title:"Loodgieterswerk goed gedaan, van spoed om 3 uur 's nachts tot een geplande badkamer.",
+      head_sub:"Wat er ook misgaat — of wat u ook plant — één erkend Amsterdams team regelt het. Vaste prijzen, werk met garantie.",
+      price_from:"Vanaf", price_note_t:"Eenvoudige, eerlijke prijzen",
+      price_note_s:"De getoonde prijzen zijn indicatieve startpunten. Voor elke klus krijgt u een duidelijke, vaste offerte voordat het werk begint — een vast voorrijtarief plus een uurtarief, vooraf afgesproken. Nachttarieven worden altijd getoond voordat u bevestigt, dus de prijs die u goedkeurt is de prijs die u betaalt.",
+      cta_title:"Weet u niet welke dienst u nodig heeft?", cta_sub:"Boek online en beschrijf het probleem — de rest regelen we als we er zijn.", cta_book:"Boek online een loodgieter",
+    }
+  };
+
+  rawServices = [
+    { icon:"🚿", price:"€95", en:{name:"Emergency leak & burst pipe repair",tag:"24/7 · ~30 min",desc:"Burst pipes, sudden leaks and water damage stopped fast, any hour. We shut off, contain and repair — then help you dry out.",points:["Burst & frozen pipes","Ceiling & wall leaks","Water shut-off & containment"]}, nl:{name:"Spoedreparatie & lekkage",tag:"24/7 · ~30 min",desc:"Gesprongen leidingen, plotselinge lekkages en waterschade snel verholpen, elk uur. We sluiten af, beperken de schade en repareren.",points:["Gesprongen & bevroren leidingen","Lekkages plafond & muur","Water afsluiten & indammen"]} },
+    { icon:"🔥", price:"€89", en:{name:"Boiler & central heating (CV-ketel)",tag:"All brands",desc:"No heat or hot water? We service, repair and install CV boilers of all major brands, with same-day replacement when needed.",points:["Nefit · Remeha · Vaillant","Annual service & repair","Same-day replacement"]}, nl:{name:"CV-ketel & verwarming",tag:"Alle merken",desc:"Geen warmte of warm water? We onderhouden, repareren en installeren CV-ketels van alle grote merken, met vervanging op dezelfde dag indien nodig.",points:["Nefit · Remeha · Vaillant","Jaarlijks onderhoud & reparatie","Vervanging zelfde dag"]} },
+    { icon:"🌀", price:"€79", en:{name:"Drain unblocking & cleaning",tag:"Fixed price",desc:"Blocked sinks, toilets, showers and main drains cleared with high-pressure jetting and camera inspection to find the cause.",points:["Toilets & sinks","Main sewer drains","Camera inspection"]}, nl:{name:"Ontstopping & reiniging",tag:"Vaste prijs",desc:"Verstopte gootstenen, toiletten, douches en hoofdafvoeren ontstopt met hogedrukreiniging en camera-inspectie om de oorzaak te vinden.",points:["Toiletten & gootstenen","Hoofdriolering","Camera-inspectie"]} },
+    { icon:"♨️", price:"€89", en:{name:"Water heater & geyser (geiser)",tag:"Same day",desc:"Cold showers fixed fast. We repair or replace geisers, boilers and hot-water systems and get your warm water back the same day.",points:["Repair & descale","Full replacement","All fuel types"]}, nl:{name:"Boiler & geiser",tag:"Zelfde dag",desc:"Koude douches snel verholpen. We repareren of vervangen geisers, boilers en warmwatersystemen en herstellen uw warm water dezelfde dag.",points:["Reparatie & ontkalken","Volledige vervanging","Alle brandstoftypes"]} },
+    { icon:"🛁", price:"On quote", en:{name:"Bathroom, toilet & tap installation",tag:"On quote",desc:"From a single tap to a full bathroom refit — neat, watertight installation finished to a high standard, on a clear quote.",points:["Full bathroom fit-out","Toilets & taps","Tiling & sealing"]}, nl:{name:"Badkamer, toilet & kraan installatie",tag:"Op offerte",desc:"Van één kraan tot een complete badkamerrenovatie — nette, waterdichte installatie, hoogwaardig afgewerkt, op heldere offerte.",points:["Complete badkamer","Toiletten & kranen","Tegels & kitwerk"]} },
+    { icon:"🔎", price:"€110", en:{name:"Leak detection & pipework",tag:"Non-invasive",desc:"Hidden leaks pinpointed with acoustic and thermal detection, then repaired or repiped with minimal disruption to your home.",points:["Acoustic & thermal detection","Pipe repair & replacement","Minimal-damage access"]}, nl:{name:"Lekdetectie & leidingwerk",tag:"Niet-invasief",desc:"Verborgen lekken opgespoord met akoestische en thermische detectie, daarna gerepareerd of vervangen met minimale overlast.",points:["Akoestische & thermische detectie","Leidingreparatie & vervanging","Minimale schade"]} },
+  ];
+
+  renderVals(){
+    const L=this.L;
+    return {
+      t:this.copy[L], toggleLang:this.toggleLang, langLabel:L==='en'?'NL':'EN', year:new Date().getFullYear(),
+      services:this.rawServices.map(s=>({ ...s, ...s[L] })),
+    };
+  }
+}
+</script>
+</body>
+</html>
