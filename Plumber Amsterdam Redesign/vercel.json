@@ -1,9 +1,0 @@
-{
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/", "destination": "/Home.dc.html" },
-    { "source": "/services", "destination": "/Services.dc.html" },
-    { "source": "/contact", "destination": "/Contact.dc.html" }
-  ]
-}
